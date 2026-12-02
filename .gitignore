@@ -1,0 +1,12 @@
+node_modules
+dist
+dev-dist
+.env.local
+.env
+*.log
+secrets.txt
+worker/.wrangler
+worker/node_modules
+.dev.vars
+test-results
+shots
