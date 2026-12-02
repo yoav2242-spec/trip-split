@@ -3,12 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#0f766e" />
+    <meta name="theme-color" content="#e9f0ee" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="icon" href="./favicon.ico" sizes="48x48" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
+    <script>
+      (function () {
+        try {
+          var p = localStorage.getItem('hh-theme');
+          var d = p === 'dark' || ((p === 'auto' || !p) && matchMedia('(prefers-color-scheme: dark)').matches);
+          var r = document.documentElement;
+          r.dataset.theme = d ? 'dark' : 'light';
+          r.style.colorScheme = d ? 'dark' : 'light';
+          r.style.background = d ? '#141b1d' : '#e9f0ee';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', d ? '#141b1d' : '#e9f0ee');
+        } catch (e) {}
+      })();
+    </script>
     <title>חצי-חצי</title>
   </head>
   <body>

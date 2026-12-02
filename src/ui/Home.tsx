@@ -5,7 +5,7 @@ import { catOf } from '../lib/categories'
 import { budgetStatus, frequent } from '../lib/stats'
 import { COUNTRY_LIST } from '../lib/currencies'
 import { deleteRec, getState, liveRecords, saveRec, updateDevice, useStore, newId } from '../lib/store'
-import { Avatar, Sheet, go, nameOf, showToast } from './common'
+import { Avatar, Icon, Sheet, ThemeToggle, go, nameOf, showToast } from './common'
 import { DraftEditor, currencyForCountry, draftFromParsed, patchDraft, type Draft } from './Draft'
 import { saveDrafts } from './save'
 import { describeSplit } from '../lib/money'
@@ -104,7 +104,10 @@ export default function Home() {
     <div className="page home">
       <div className="topbar">
         <button className="place-chip" onClick={() => setSheet('place')}>📍 {device.country ? device.country + (device.city ? ' · ' + device.city : '') : 'איפה אנחנו?'}</button>
-        {syncAvailable() && device.sync.secret && <span className={'sync-dot' + (device.sync.error ? ' bad' : '')} title={device.sync.error ?? 'מסונכרן'}>{device.sync.error ? '⚠️' : '●'} </span>}
+        <span className="topbar-end">
+          {syncAvailable() && device.sync.secret && <span className={'sync-dot' + (device.sync.error ? ' bad' : '')} title={device.sync.error ?? 'מסונכרן'}>{device.sync.error ? '⚠️' : '●'} </span>}
+          <ThemeToggle />
+        </span>
       </div>
 
       <form className="composer" onSubmit={(e) => { e.preventDefault(); drafts && text === parsedText ? confirm() : parseNow() }}>
@@ -118,8 +121,8 @@ export default function Home() {
           aria-label="כתוב מה קרה"
           onChange={(e) => { setText(e.target.value); if (drafts) setDrafts(null) }}
         />
-        {SpeechCtor && <button type="button" className={'mic' + (listening ? ' on' : '')} onClick={mic} aria-label="הקלטה קולית">🎤</button>}
-        <button type="submit" className="send" aria-label="שלח" disabled={!text.trim()}>➤</button>
+        {SpeechCtor && <button type="button" className={'mic' + (listening ? ' on' : '')} onClick={mic} aria-label="הקלטה קולית"><Icon name="mic" size={28} /></button>}
+        <button type="submit" className="send" aria-label="שלח" disabled={!text.trim()}><Icon name="send" size={28} /></button>
       </form>
 
       {!drafts && first && (

@@ -10,3 +10,4 @@ worker/node_modules
 .dev.vars
 test-results
 shots
+.taste-skill/

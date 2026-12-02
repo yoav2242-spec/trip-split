@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { isWorkspace, setWorkspaceMode, useStore } from './lib/store'
-import { ToastBar, go, useHash } from './ui/common'
+import { Icon, ToastBar, go, useHash } from './ui/common'
 import Home, { CountryList } from './ui/Home'
 import AddPage from './ui/AddPage'
 import History from './ui/History'
@@ -10,13 +10,14 @@ import Settings from './ui/Settings'
 import Setup from './ui/Setup'
 import Privacy from './ui/Privacy'
 import { rejoinWithSecret } from './lib/sync'
+import { applyTheme } from './lib/theme'
 
 const NAV = [
-  { to: '', icon: '🏠', label: 'בית' },
-  { to: 'history', icon: '🧾', label: 'היסטוריה' },
-  { to: 'summary', icon: '📊', label: 'סיכום' },
-  { to: 'settle', icon: '🤝', label: 'התחשבנות' },
-  { to: 'settings', icon: '⚙️', label: 'הגדרות' },
+  { to: '', icon: 'home', label: 'בית' },
+  { to: 'history', icon: 'list', label: 'היסטוריה' },
+  { to: 'summary', icon: 'chart', label: 'סיכום' },
+  { to: 'settle', icon: 'swap', label: 'התחשבנות' },
+  { to: 'settings', icon: 'gear', label: 'הגדרות' },
 ]
 
 export default function App() {
@@ -25,8 +26,12 @@ export default function App() {
   const route = hash.split('?')[0]
 
   useEffect(() => {
-    const dark = device.theme === 'dark' || (device.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches)
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    applyTheme(device.theme)
+    if (device.theme !== 'auto') return
+    const mq = matchMedia('(prefers-color-scheme: dark)')
+    const f = () => applyTheme('auto')
+    mq.addEventListener('change', f)
+    return () => mq.removeEventListener('change', f)
   }, [device.theme])
 
   if (route === 'workspace') {
@@ -64,7 +69,7 @@ export default function App() {
       <nav className="nav" aria-label="ניווט">
         {NAV.map((n) => (
           <button key={n.to} className={active === n.to ? 'on' : ''} onClick={() => go(n.to)} aria-current={active === n.to ? 'page' : undefined}>
-            <span>{n.icon}</span><small>{n.label}</small>
+            <span className="nav-ic"><Icon name={n.icon} /></span><small>{n.label}</small>
           </button>
         ))}
       </nav>
