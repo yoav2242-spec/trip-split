@@ -1,0 +1,13 @@
+# Encrypted sync server for the trip-split app (free Cloudflare tier). Stores only opaque ciphertext.
+# One-time setup (see README): npx wrangler login; npx wrangler kv namespace create TRIPS
+# then paste the printed id below and run: npx wrangler deploy
+name = "half-half-sync"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://yoav2242-spec.github.io"
+
+[[kv_namespaces]]
+binding = "TRIPS"
+id = "FILL_IN_AFTER_KV_CREATE"
