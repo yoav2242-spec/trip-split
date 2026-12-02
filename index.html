@@ -3,28 +3,36 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
-    <meta name="theme-color" content="#e9f0ee" />
+    <meta name="theme-color" content="#F1F7F5" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <link rel="icon" href="./favicon.ico" sizes="48x48" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./apple-touch-icon-180x180.png" />
     <script>
+      // runs before first paint: picks the saved mode + palette. The bg map must match src/lib/palettes.ts (a unit test checks it).
       (function () {
         try {
+          var L = { mint: '#F1F7F5', peach: '#FDF5EF', sky: '#EEF4FB', lavender: '#F4F1FA', sage: '#F7F4EC' };
+          var D = { graphite: '#2A2D31', teal: '#141B1D', midnight: '#0F1624', charcoal: '#0B0C0D', espresso: '#1E1815' };
           var p = localStorage.getItem('hh-theme');
+          var l = localStorage.getItem('hh-light'); if (!L[l]) l = 'mint';
+          var k = localStorage.getItem('hh-dark'); if (!D[k]) k = 'teal';
           var d = p === 'dark' || ((p === 'auto' || !p) && matchMedia('(prefers-color-scheme: dark)').matches);
           var r = document.documentElement;
+          var bg = d ? D[k] : L[l];
           r.dataset.theme = d ? 'dark' : 'light';
+          r.dataset.light = l;
+          r.dataset.dark = k;
           r.style.colorScheme = d ? 'dark' : 'light';
-          r.style.background = d ? '#141b1d' : '#e9f0ee';
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', d ? '#141b1d' : '#e9f0ee');
+          r.style.background = bg;
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', bg);
         } catch (e) {}
       })();
     </script>
     <title>חצי-חצי</title>
-    <script type="module" crossorigin src="./assets/index-BwgbjFev.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BfcBoe2n.css">
+    <script type="module" crossorigin src="./assets/index-DRTZfLry.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-4HoKhWeY.css">
   <link rel="manifest" href="./manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
